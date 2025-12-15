@@ -1,0 +1,98 @@
+
+databaseChangeLog:
+
+  - changeSet:
+      id: 20250101-01
+      author: setup
+      changes:
+        - createTable:
+            tableName: M_PREFECTURE
+            columns:
+              - column:
+                  name: prefecture_cd
+                  type: VARCHAR(20)
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: prefecture_nm
+                  type: VARCHAR(100)
+                  constraints:
+                    nullable: false
+
+  - changeSet:
+      id: 20250101-02
+      author: setup
+      changes:
+        - createTable:
+            tableName: M_REGION
+            columns:
+              - column:
+                  name: region_cd
+                  type: VARCHAR(20)
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: region_nm
+                  type: VARCHAR(100)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: use_type
+                  type: VARCHAR(20)
+              - column:
+                  name: delete_flg
+                  type: BOOLEAN
+                  defaultValueBoolean: false
+                  constraints:
+                    nullable: false
+
+
+  - changeSet:
+      id: 20250101-03
+      author: setup
+      changes:
+        - createTable:
+            tableName: M_CONTACT
+            columns:
+              - column:
+                  name: ref_cd
+                  type: VARCHAR(20)
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: ref_nm
+                  type: VARCHAR(100)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: ref_kn
+                  type: VARCHAR(200)
+              - column:
+                  name: tel_no
+                  type: VARCHAR(13)
+              - column:
+                  name: prefecture_cd
+                  type: VARCHAR(20)
+              - column:
+                  name: region_cd
+                  type: VARCHAR(20)
+              - column:
+                  name: url_address
+                  type: VARCHAR(256)
+
+        - addForeignKeyConstraint:
+            baseTableName: M_CONTACT
+            baseColumnNames: region_cd
+            referencedTableName: M_REGION
+            referencedColumnNames: region_cd
+            constraintName: fk_contact_region
+        
+        - addForeignKeyConstraint:
+            baseTableName: M_CONTACT
+            baseColumnNames: prefecture_cd
+            referencedTableName: M_PREFECTURE
+            referencedColumnNames: prefecture_cd
+            constraintName: fk_contact_prefecture
